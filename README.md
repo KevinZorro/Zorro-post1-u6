@@ -1,5 +1,14 @@
 # refactoring-lab — Zorro-post1-u6
 
+## Capturas de Pantalla
+
+### Antes
+<img width="204" height="177" alt="image" src="https://github.com/user-attachments/assets/bbb2597d-0141-4a93-b699-c9ab0692dcce" />
+
+### Despues
+<img width="207" height="151" alt="image" src="https://github.com/user-attachments/assets/b3d486a4-724c-483d-9e69-58f8544ea01f" />
+
+
 Laboratorio de refactorización: de un **God Object** a un diseño limpio
 aplicando el **Principio de Responsabilidad Única (SRP)** de SOLID.
 
