@@ -1,17 +1,31 @@
 package com.universidad.antipatrones;
 
+import com.universidad.antipatrones.model.Libro;
+import com.universidad.antipatrones.model.Socio;
+import com.universidad.antipatrones.service.CatalogoLibros;
+import com.universidad.antipatrones.service.GeneradorReportes;
+import com.universidad.antipatrones.service.RegistroSocios;
+import com.universidad.antipatrones.service.ServicioPrestamos;
+
 /**
  * Hello world!
  */
 public class Main {
  public static void main(String[] args) {
- GestorBiblioteca gestor = new GestorBiblioteca();
- gestor.agregarLibro("L01", "Clean Code", "Robert Martin");
- gestor.agregarLibro("L02", "Design Patterns", "Gang of Four");
- gestor.registrarSocio("S01", "Ana Torres", "ana@uni.edu");
- gestor.realizarPrestamo("L01", "S01");
- gestor.imprimirReporteCompleto();
- gestor.devolverLibro("L01");
- gestor.imprimirReporteCompleto();
+ // Crear los componentes especializados
+ CatalogoLibros catalogo = new CatalogoLibros();
+ RegistroSocios registro = new RegistroSocios();
+ ServicioPrestamos prestamos = new ServicioPrestamos(catalogo,
+registro);
+ GeneradorReportes reportes = new GeneradorReportes(catalogo,
+registro, prestamos);
+ // Misma funcionalidad que antes, pero con responsabilidades separadas
+ catalogo.agregar(new Libro("L01", "Clean Code", "Robert Martin"));
+ catalogo.agregar(new Libro("L02", "Design Patterns", "Gang of Four"));
+ registro.registrar(new Socio("S01", "Ana Torres","ana@uni.edu"));
+ prestamos.prestar("L01", "S01");
+ reportes.imprimirReporteCompleto();
+ prestamos.devolver("L01");
+ reportes.imprimirReporteCompleto();
  }
 }
